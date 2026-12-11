@@ -6,3 +6,11 @@ flutter_logs.iml
 .dart_tool/extension_discovery/vs_code.json
 example/pubspec.lock
 pubspec.lock
+
+# Local tool and IDE files (keep them out of git and pub.dev uploads)
+.claude/
+.idea/
+android/.idea/
+.dart_tool/
+example/ios/Flutter/ephemeral/
+example/ios/Podfile.lock
