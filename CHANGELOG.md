@@ -1,4 +1,9 @@
 ## Unreleased
+* iOS: `exportFilteredLogs` and `printFilteredLogs` are now supported (#85). Lines are filtered by `keywords` with `filterType` (AND/OR) and `ignoreCase`, and `exportType` limits them to a time range (`WEEKS` = last 7 days). A message that spans several lines keeps its first line's timestamp. The filtered zip is saved in Documents and reported through `logsExported`. `decryptBeforeExporting` has no effect, because iOS logs are not encrypted
+* iOS: `logThis` now writes the exception or stack trace to the log file; it was dropped before
+* iOS: log timestamps always use the `en_US_POSIX` locale, so they can be read back for time filtering (digits were locale-dependent before)
+* iOS: the podspec's minimum iOS version is now 13.0 (it said 9.0, but ZIPFoundation already required 12.0)
+* Example: iOS project updated to the current Flutter template and an iOS 15.0 deployment target, which Xcode 27 requires
 * Fixed `logThis` with an `exception`: the log message ended in `Error: null` because it used `error` instead of `exception`
 * Fixed three `dart analyze` warnings in `lib/flutter_logs.dart` (no behaviour change)
 

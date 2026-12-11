@@ -53,6 +53,7 @@ Features (iOS)
 - Clear Logs easily
 - Save & Export Logs to app's directory as zip file
 - Print logs as String
+- **Search & Filter** logs by keywords (`exportFilteredLogs`, `printFilteredLogs`)
 
 ## Install
 In your pubspec.yaml
@@ -567,6 +568,8 @@ Search through all log files for specific keywords and export or print only matc
 |------------|-------------|
 | `FilterType.OR` | Match lines containing ANY of the keywords |
 | `FilterType.AND` | Match lines containing ALL of the keywords |
+
+On iOS, `exportType` keeps only entries logged in that period (`TODAY`, `LAST_HOUR`, `LAST_24_HOURS`, `WEEKS` = last 7 days, or `ALL`), and `decryptBeforeExporting` has no effect because iOS logs are not encrypted. The filtered zip is saved in the app's Documents directory and its file name is sent to `logsExported`, as with `exportLogs`.
 
 #### ELK Elastic Stack Schema Support
 _______________________________________________
