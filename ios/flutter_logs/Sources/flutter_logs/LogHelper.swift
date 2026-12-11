@@ -4,6 +4,7 @@
 //  Created by Umair Adil on 10/11/2020.
 //
 
+import Flutter
 import Foundation
 import ZIPFoundation
 

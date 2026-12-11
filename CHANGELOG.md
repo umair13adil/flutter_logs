@@ -1,3 +1,9 @@
+## Unreleased
+* iOS: added Swift Package Manager support (#84). The plugin now builds with SwiftPM (Flutter's default since 3.44) and still works with CocoaPods. The Swift sources moved to `ios/flutter_logs/Sources/flutter_logs/`, and ZIPFoundation (0.9.19 or newer) comes from SwiftPM or CocoaPods. Apps don't need to change anything
+* iOS: removed the Objective-C `FlutterLogsPlugin` wrapper, which SwiftPM can't mix with Swift. The iOS plugin class is now `SwiftFlutterLogsPlugin`; Flutter's generated plugin registration picks this up automatically
+* iOS: added a privacy manifest (`PrivacyInfo.xcprivacy`, #65). It declares that the plugin reads file timestamps of its own log files (`NSPrivacyAccessedAPICategoryFileTimestamp`, reason `C617.1`) and collects no data and does no tracking. It is bundled with both SwiftPM and CocoaPods
+* iOS: podspec summary and homepage now describe flutter_logs instead of the template text
+
 ## 2.3.0-dev.2
 * Example and README: the API-key redaction rule never matched keys containing `_` (such as `sk_live_…`). It now uses `(?<=api_key[=:])[A-Za-z0-9_]{20,}`, so only the key is masked. The README's mask-type table now shows what each mask type really outputs
 * Android: updated RxLogs to v1.0.28. It now ships its own R8/ProGuard keep rules, so release builds no longer rename or strip the classes it needs (saved configuration, ELK JSON field names, `@Sensitive` redaction). It also fixes loading a saved configuration when encryption is enabled, data-log export zip names that grew with every export, and stops pulling `kotlin-test` into apps
