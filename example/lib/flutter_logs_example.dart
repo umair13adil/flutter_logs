@@ -164,10 +164,10 @@ class _MyAppState extends State<MyApp> {
               patternString: r'\b\d{3}-\d{2}-\d{4}\b',
               maskType: MaskType.FULL_MASK,
             ),
-            // Partially mask API keys (show first 4 chars)
+            // Partially mask API keys (keeps the first and last 2 characters)
             RedactionRule(
               name: 'API_KEY',
-              patternString: r'api_key[=:]\s*([A-Za-z0-9]{20,})',
+              patternString: r'(?<=api_key[=:])[A-Za-z0-9_]{20,}',
               maskType: MaskType.PARTIAL,
             ),
             // Hash user IDs for tracking without exposing actual IDs

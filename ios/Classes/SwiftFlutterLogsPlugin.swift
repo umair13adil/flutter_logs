@@ -78,8 +78,24 @@ public class SwiftFlutterLogsPlugin: NSObject, FlutterPlugin {
             LogHelper.clearLogs(result:result)
         }else if call.method == "printLogs" {
             LogHelper.printLogs(result:result,eventSink:eventSink, channel:SwiftFlutterLogsPlugin.channel)
+        }else if call.method == "exportFilteredLogs" || call.method == "printFilteredLogs" {
+            guard let myArgs = call.arguments as? [String: Any],
+                  let keywords = myArgs["keywords"] as? String else {
+                result("iOS could not extract flutter arguments in method: (\(call.method))")
+                return
+            }
+            // decryptBeforeExporting is ignored: iOS logs are not encrypted
+            let filter = LogFilter(keywords: keywords.components(separatedBy: ","),
+                                   filterType: myArgs["filterType"] as? String ?? "OR",
+                                   ignoreCase: myArgs["ignoreCase"] as? Bool ?? true,
+                                   exportType: myArgs["exportType"] as? String ?? "ALL")
+            if call.method == "exportFilteredLogs" {
+                LogHelper.exportFilteredLogs(result:result, filter:filter, channel:SwiftFlutterLogsPlugin.channel)
+            } else {
+                LogHelper.printFilteredLogs(result:result, filter:filter, channel:SwiftFlutterLogsPlugin.channel)
+            }
         }else if ["initMQTT", "setMetaInfo", "exportFileLogForName", "exportAllFileLogs",
-                  "printFileLogForName", "exportFilteredLogs", "printFilteredLogs"].contains(call.method) {
+                  "printFileLogForName"].contains(call.method) {
             // Not implemented on iOS yet, but reply so awaiting callers don't hang
             result("{\(LogHelper.TAG)} {\(call.method)} {Not supported on iOS} {\(LogHelper.getTimeStamp())}")
         }else {

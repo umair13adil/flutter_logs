@@ -14,3 +14,4 @@ android/.idea/
 .dart_tool/
 example/ios/Flutter/ephemeral/
 example/ios/Podfile.lock
+/build/
