@@ -1,3 +1,7 @@
+## Unreleased
+* Fixed `logThis` with an `exception`: the log message ended in `Error: null` because it used `error` instead of `exception`
+* Fixed three `dart analyze` warnings in `lib/flutter_logs.dart` (no behaviour change)
+
 ## 2.3.0-dev.1
 * **Breaking:** the minimum supported versions are now Flutter 3.44 and Dart 3.12. Apps on older Flutter versions stay on 2.2.8
 * Android: builds with Android Gradle Plugin 9 and built-in Kotlin (`android.builtInKotlin=true`), and still builds with AGP 8. Following Flutter's built-in Kotlin migration guide, the plugin no longer applies `kotlin-android` itself; AGP 9 provides Kotlin, and Flutter 3.44+ applies the Kotlin Gradle plugin when built-in Kotlin is off. This also removes Flutter's "plugins that apply Kotlin Gradle Plugin" warning

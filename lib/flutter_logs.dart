@@ -220,6 +220,7 @@ class FlutterLogs {
         'initialDelaySecondsForPublishing': initialDelaySecondsForPublishing
       });
     }
+    return null;
   }
 
   static Future<String> setMetaInfo({
@@ -287,7 +288,7 @@ class FlutterLogs {
           await channel.invokeMethod('logThis', <String, dynamic>{
         'tag': tag,
         'subTag': subTag,
-        'logMessage': "$logMessage , Error: ${error.toString()}",
+        'logMessage': "$logMessage , Error: ${exception.toString()}",
         'level': _getLogLevel(level),
         'e': exception.toString()
       });
@@ -302,7 +303,7 @@ class FlutterLogs {
         'e': error.stackTrace.toString()
       });
       printDebugMessage(result ?? '', 2);
-    } else if (errorMessage != null && errorMessage.isNotEmpty) {
+    } else if (errorMessage.isNotEmpty) {
       final String? result =
           await channel.invokeMethod('logThis', <String, dynamic>{
         'tag': tag,
@@ -514,10 +515,6 @@ class FlutterLogs {
   }
 
   static String _getLogLevel(LogLevel type) {
-    return type.toString().split('.').last;
-  }
-
-  static String _getLogType(LogType type) {
     return type.toString().split('.').last;
   }
 
