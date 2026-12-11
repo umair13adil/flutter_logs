@@ -24,4 +24,4 @@ flutter:
         package: com.flutter.logs.plogs.flutter_logs
         pluginClass: FlutterLogsPlugin
       ios:
-        pluginClass: FlutterLogsPlugin
+        pluginClass: SwiftFlutterLogsPlugin
