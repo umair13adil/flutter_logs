@@ -1,3 +1,5 @@
+![flutter_logs: file-based logging for Flutter apps on Android and iOS, with real-time streaming to the ELK Stack](pictures/banner.png)
+
 # flutter_logs
 #### A file based advanced logging framework for Flutter Apps (Android & iOS).
 
