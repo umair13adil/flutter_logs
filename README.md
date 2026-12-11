@@ -48,7 +48,8 @@ Features (iOS)
 
 ##### *Note:* Work is in progress. More features will be added soon.
 
-- Logs events in files
+- Logs events in files, one file per day (`Log-yyyy-MM-dd.txt`)
+- Deletes old logs and exported zips automatically (`autoClearLogs`, `logsRetentionPeriodInDays`, `zipsRetentionPeriodInDays`)
 - Files can be compressed and exported
 - Clear Logs easily
 - Save & Export Logs to app's directory as zip file

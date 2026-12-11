@@ -1,3 +1,8 @@
+## Unreleased
+* iOS: logs are now written to one file per day (`Log-yyyy-MM-dd.txt`) instead of one per month, like Android (#52). A new file starts at midnight even while the app is running. Existing monthly files are still exported and filtered
+* iOS: `initLogs` now applies `autoClearLogs`, `logsRetentionPeriodInDays` and `zipsRetentionPeriodInDays`, which iOS ignored before, so logs grew forever. With the defaults (`autoClearLogs: true`, 14 days, 3 days), log files not written to for 14 days and exported zips older than 3 days are deleted at `initLogs` and when the day changes. Only zips created by `exportLogs` / `exportFilteredLogs` (`logs_*.zip`, `filtered_logs_*.zip`) are deleted. Set `autoClearLogs: false` to keep everything
+* iOS: fixed `logToFile` and `logThis` writing into each other's files. The first file used in a session received every later log line, so `logToFile` output went into the main log (or the reverse), and a new month never started a new file until the app restarted
+
 ## 2.3.0-dev.3
 * iOS: added Swift Package Manager support (#84). The plugin now builds with SwiftPM (Flutter's default since 3.44) and still works with CocoaPods. The Swift sources moved to `ios/flutter_logs/Sources/flutter_logs/`, and ZIPFoundation (0.9.19 or newer) comes from SwiftPM or CocoaPods. Apps don't need to change anything
 * iOS: removed the Objective-C `FlutterLogsPlugin` wrapper, which SwiftPM can't mix with Swift. The iOS plugin class is now `SwiftFlutterLogsPlugin`; Flutter's generated plugin registration picks this up automatically
