@@ -1,4 +1,5 @@
 ## Unreleased
+* Android: updated RxLogs to v1.0.28. It now ships its own R8/ProGuard keep rules, so release builds no longer rename or strip the classes it needs (saved configuration, ELK JSON field names, `@Sensitive` redaction). It also fixes loading a saved configuration when encryption is enabled, data-log export zip names that grew with every export, and stops pulling `kotlin-test` into apps
 * iOS: `exportFilteredLogs` and `printFilteredLogs` are now supported (#85). Lines are filtered by `keywords` with `filterType` (AND/OR) and `ignoreCase`, and `exportType` limits them to a time range (`WEEKS` = last 7 days). A message that spans several lines keeps its first line's timestamp. The filtered zip is saved in Documents and reported through `logsExported`. `decryptBeforeExporting` has no effect, because iOS logs are not encrypted
 * iOS: `logThis` now writes the exception or stack trace to the log file; it was dropped before
 * iOS: log timestamps always use the `en_US_POSIX` locale, so they can be read back for time filtering (digits were locale-dependent before)
