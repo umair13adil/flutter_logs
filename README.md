@@ -502,10 +502,10 @@ You can define custom rules with regex patterns:
               patternString: r'\b\d{3}-\d{2}-\d{4}\b',
               maskType: MaskType.FULL_MASK,
             ),
-            // Partially mask API keys (show first 4 chars)
+            // Partially mask API keys (keeps the first and last 2 characters)
             RedactionRule(
               name: 'API_KEY',
-              patternString: r'api_key[=:]\s*([A-Za-z0-9]{20,})',
+              patternString: r'(?<=api_key[=:])[A-Za-z0-9_]{20,}',
               maskType: MaskType.PARTIAL,
             ),
             // Hash user IDs for tracking without exposing actual IDs
@@ -531,9 +531,9 @@ You can define custom rules with regex patterns:
 
 | MaskType | Description | Example |
 |----------|-------------|---------|
-| `FULL_MASK` | Completely masks the value | `john@email.com` → `[REDACTED]` |
-| `PARTIAL` | Shows partial value | `sk_live_abc123xyz` → `sk_l****` |
-| `HASH` | Replaces with hash | `user_id=12345` → `user_id=[HASH:a1b2c3]` |
+| `FULL_MASK` | Replaces the whole match | `john@email.com` → `***` |
+| `PARTIAL` | Keeps the first and last 2 characters (values of 6 characters or fewer keep 1 each, 3 or fewer are fully masked) | `sk_live_abc123xyz789secret` → `sk********et` |
+| `HASH` | Replaces the match with the first 8 hex characters of its SHA-256 hash | `user_id=12345` → `[sha256:7d9b7b5f]` |
 
 Search & Filter Logs
 ---------------------
