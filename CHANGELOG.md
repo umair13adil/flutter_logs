@@ -1,4 +1,4 @@
-## Unreleased
+## 2.3.0-dev.3
 * iOS: added Swift Package Manager support (#84). The plugin now builds with SwiftPM (Flutter's default since 3.44) and still works with CocoaPods. The Swift sources moved to `ios/flutter_logs/Sources/flutter_logs/`, and ZIPFoundation (0.9.19 or newer) comes from SwiftPM or CocoaPods. Apps don't need to change anything
 * iOS: removed the Objective-C `FlutterLogsPlugin` wrapper, which SwiftPM can't mix with Swift. The iOS plugin class is now `SwiftFlutterLogsPlugin`; Flutter's generated plugin registration picks this up automatically
 * iOS: added a privacy manifest (`PrivacyInfo.xcprivacy`, #65). It declares that the plugin reads file timestamps of its own log files (`NSPrivacyAccessedAPICategoryFileTimestamp`, reason `C617.1`) and collects no data and does no tracking. It is bundled with both SwiftPM and CocoaPods
