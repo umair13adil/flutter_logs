@@ -19,51 +19,22 @@ class LogHelper: NSObject {
         return ""
     }
     
-    static func initLogs(result: @escaping FlutterResult){
-        print("initLogs")
-        
+    static func initLogs(result: @escaping FlutterResult, arguments: [String: Any]?){
+        var retention = LogStore.Retention()
+        if let args = arguments {
+            retention.autoClearLogs = args["autoClearLogs"] as? Bool ?? retention.autoClearLogs
+            retention.logsRetentionPeriodInDays = args["logsRetentionPeriodInDays"] as? Int ?? retention.logsRetentionPeriodInDays
+            retention.zipsRetentionPeriodInDays = args["zipsRetentionPeriodInDays"] as? Int ?? retention.zipsRetentionPeriodInDays
+        }
+        LogStore.shared.configure(retention)
+        print("{\(TAG)} {initLogs} {autoClearLogs: \(retention.autoClearLogs), logsRetentionPeriodInDays: \(retention.logsRetentionPeriodInDays), zipsRetentionPeriodInDays: \(retention.zipsRetentionPeriodInDays)} {\(getTimeStamp())}")
     }
     
     static func logToFile(result: @escaping FlutterResult, logFileName:String, message:String,
                           overwrite:Bool, appendTimeStamp:Bool){
         let log = "{\(logFileName)} {\(message)} {\(overwrite)}"
-        
-        guard let dirURL = Logging.defaultLogsDirectoryURL() else {
-            print("Logs directory not found")
-            result("{\(TAG)} {logs} {Logs directory not found} {\(getTimeStamp())}")
-            return
-        }
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "y-MM"
-        
-        let fileName = "\(logFileName)-\(dateFormatter.string(from: Date()))"
-        let fileURL = dirURL.appendingPathComponent(fileName).appendingPathExtension("txt")
-        let output = FileOutput(filePath: fileURL.path)
-        Logger.sharedInstance.addOutput(output)
-        Logger.sharedInstance.log(prefix() + ": " + log)
-        result(log)
-    }
-    
-    static func logThis(result: @escaping FlutterResult,
-                        tag:String,
-                        subTag:String,
-                        logMessage:String,
-                        level:String){
-        let log = "{\(tag)} {\(subTag)} {\(logMessage)} {\(level)}"
-        
-        guard let dirURL = Logging.defaultLogsDirectoryURL() else {
-            print("Logs directory not found")
-            result("{\(TAG)} {logs} {Logs directory not found} {\(getTimeStamp())}")
-            return
-        }
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "y-MM"
-        
-        let fileName = "Log-\(dateFormatter.string(from: Date()))"
-        let fileURL = dirURL.appendingPathComponent(fileName).appendingPathExtension("txt")
-        let output = FileOutput(filePath: fileURL.path)
-        Logger.sharedInstance.addOutput(output)
-        Logger.sharedInstance.log(prefix() + ": " + log)
+        let now = Date()
+        LogStore.shared.write(prefix(now) + ": " + log, toFile: LogStore.namedLogFileName(logFileName, for: now), now: now)
         result(log)
     }
     
@@ -72,24 +43,13 @@ class LogHelper: NSObject {
                         subTag:String,
                         logMessage:String,
                         level:String,
-                        exception:String){
+                        exception:String = ""){
         var log = "{\(tag)} {\(subTag)} {\(logMessage)} {\(level)}"
         if !exception.isEmpty {
             log += " {\(exception)}"
         }
-        guard let dirURL = Logging.defaultLogsDirectoryURL() else {
-            print("Logs directory not found")
-            result("{\(TAG)} {logs} {Logs directory not found} {\(getTimeStamp())}")
-            return
-        }
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "y-MM"
-        
-        let fileName = "Log-\(dateFormatter.string(from: Date()))"
-        let fileURL = dirURL.appendingPathComponent(fileName).appendingPathExtension("txt")
-        let output = FileOutput(filePath: fileURL.path)
-        Logger.sharedInstance.addOutput(output)
-        Logger.sharedInstance.log(prefix() + ": " + log)
+        let now = Date()
+        LogStore.shared.write(prefix(now) + ": " + log, toFile: LogStore.dailyLogFileName(for: now), now: now)
         result(log)
     }
     
@@ -301,8 +261,8 @@ class LogHelper: NSObject {
         return _dateFormatter!
     }
     
-    static func prefix() -> String {
-        return dateFormatter().string(from: Date())
+    static func prefix(_ date: Date = Date()) -> String {
+        return dateFormatter().string(from: date)
     }
     
     static func zipLogs(result: @escaping FlutterResult, zipName:String,eventSink: FlutterEventSink?,channel : FlutterMethodChannel?) {
